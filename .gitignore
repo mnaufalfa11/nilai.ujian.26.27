@@ -1,0 +1,16 @@
+# Blokir seluruh data sumber lokal, dokumen, dan skrip build dari repo publik
+*.txt
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.json
+~$*
+data-bundle.js
+Buka Rekap.bat
+sinkronkan.sh
+enkripsi.mjs
+Enkripsi Data.bat
+
+# Blokir semua subfolder mapel (sumber mentah tetap lokal; hanya index.html & data-encrypted.js yang di-upload)
+/*/

@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rekap Nilai Ujian 2026/2027</title>
+  <style>
+    :root {
+      --primary: #215d3e;
+      --primary-dark: #0a2e27;
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .app-wrap { max-width: 820px; margin: 0 auto; }
+
+    .breadcrumb-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 600; cursor: pointer; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb .sep { color: #9ca3af; user-select: none; }
+    .breadcrumb .current { color: var(--text); font-weight: 600; }
+
+    .btn-back {
+      background: #f0f5f2;
+      color: var(--primary-dark);
+      border: 1px solid #d1e2d8;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-back:hover { background: #e2eee7; }
+
+    .container {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    header h1 { font-size: 1.35rem; font-weight: 700; margin-bottom: 4px; }
+    header p { font-size: 0.9rem; opacity: 0.9; }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-header:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .toolbar {
+      padding: 16px 24px;
+      background: #f8faf9;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .search-input:focus { border-color: var(--primary); }
+
+    .btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn-outline { background: #ffffff; color: var(--primary); }
+
+    /* List Cards (Mapel & Santri) */
+    .card-list {
+      list-style: none;
+      padding: 16px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mapel-card,
+    .santri-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .mapel-card:hover,
+    .santri-card:hover {
+      border-color: var(--primary);
+      background: #f5faf7;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-title { font-size: 1rem; font-weight: 700; color: var(--primary-dark); }
+    .card-meta { font-size: 0.82rem; color: var(--muted); }
+
+    .mapel-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: #e6efe9;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .santri-scores-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .score-pill {
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .score-pill.is-final { background: #dcfce7; border-color: #bbf7d0; }
+
+    .score-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .score-pill.is-final .score-label { color: #166534; }
+    .score-val { font-size: 0.92rem; font-weight: 700; color: var(--primary-dark); }
+    .score-val.is-empty { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .score-pill.is-final .score-val { color: #166534; }
+
+    .chevron { color: #9ca3af; font-size: 1.1rem; font-weight: 700; flex-shrink: 0; }
+
+    @media (max-width: 560px) {
+      .santri-scores-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Detail View */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      padding: 20px 24px;
+      background: #f0f5f2;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-box {
+      background: #ffffff;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value { font-size: 1.35rem; font-weight: 700; color: var(--primary-dark); margin-top: 2px; }
+    .stat-sub { font-size: 0.82rem; color: var(--muted); }
+
+    section { padding: 24px; border-bottom: 1px solid var(--border); }
+    section:last-child { border-bottom: none; }
+
+    h2 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e6efe9;
+    }
+
+    .item-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+    .item-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #fafafa;
+      font-size: 0.92rem;
+      gap: 12px;
+    }
+
+    .item-list li:nth-child(even) { background: #f3f6f4; }
+    .item-desc { color: var(--text); }
+    .item-note { color: var(--muted); font-size: 0.84rem; display: block; }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .betul { background: #dcfce7; color: #166534; }
+    .salah { background: #fee2e2; color: #991b1b; }
+    .sesuai { background: #fef3c7; color: #92400e; }
+    .pending { background: #e0f2fe; color: #075985; }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #f0f5f2;
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .section-footer {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f8faf9;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .weight-rekap { padding: 24px; background: #f8faf9; }
+
+    .weight-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .weight-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #e5e7eb;
+      font-size: 0.92rem;
+    }
+
+    .weight-row:last-child {
+      border-bottom: none;
+      padding-top: 10px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+
+    .lock-screen {
+      padding: 36px 24px 40px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lock-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #e6efe9;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .lock-form {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      text-align: center;
+    }
+
+    .lock-input:focus { border-color: var(--primary); }
+
+    .lock-error {
+      color: #991b1b;
+      background: #fee2e2;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .lock-error.show { display: block; }
+
+    body.drag-over::after {
+      content: 'Lepaskan file atau folder TXT untuk memuat sementara';
+      position: fixed;
+      inset: 16px;
+      background: rgba(10, 46, 39, 0.9);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border: 3px dashed #86efac;
+      border-radius: 16px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .breadcrumb-bar, .btn-header { display: none !important; }
+      .container { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrap">
+    <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+      <ol class="breadcrumb" id="breadcrumb"></ol>
+      <button type="button" class="btn-back" id="btnBack" style="display:none;">&larr; Kembali</button>
+    </nav>
+
+    <main class="container" id="appContainer"></main>
+  </div>
+
+  <input type="file" id="folderInput" webkitdirectory multiple accept=".txt" hidden>
+
+  <!-- Data terenkripsi multi-mapel (dibuat lewat Enkripsi Data.bat) -->
+  <script src="data-encrypted.js"></script>
+  <!-- Optional bundle lokal tanpa enkripsi (jika ada) -->
+  <script src="data-bundle.js"></script>
+
+  <script>
+    const IGNORED_FILES = new Set(['kajian bobot.txt']);
+
+    const DEFAULT_MAPEL_CONFIG = {
+      keterangan: '',
+      bobot: { tertulis: 50, nadzam: 35, buku_catatan: 15 },
+      label: { tertulis: 'Nilai Soal', nadzam: 'Nilai Nadzam', buku_catatan: 'Nilai Catatan' }
+    };
+
+    const state = {
+      mapelList: [],
+      selectedMapelIndex: null,
+      selectedSantriIndex: null,
+      query: '',
+      isLocked: false,
+      unlockedFromEncrypted: false
+    };
+
+    const parseNum = (str) => {
+      if (str === null || str === undefined) return 0;
+      const cleaned = String(str).trim().replace(/\.(?=\d{3}\b)/g, '').replace(',', '.');
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) ? n : 0;
+    };
+
+    const fmt = (num, decimals = 2) => Number(num).toLocaleString('id-ID', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+
+    const fmtCompact = (num) => Number(num).toLocaleString('id-ID', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
+
+    const escapeHtml = (str) => String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    function normalizeConfig(cfg) {
+      const b = cfg?.bobot || cfg?.bobot_penilaian || {};
+      const l = cfg?.label || {};
+      return {
+        keterangan: String(cfg?.keterangan || ''),
+        bobot: {
+          tertulis: Number(b.tertulis ?? DEFAULT_MAPEL_CONFIG.bobot.tertulis),
+          nadzam: Number(b.nadzam ?? DEFAULT_MAPEL_CONFIG.bobot.nadzam),
+          buku_catatan: Number(b.buku_catatan ?? DEFAULT_MAPEL_CONFIG.bobot.buku_catatan)
+        },
+        label: {
+          tertulis: String(l.tertulis || DEFAULT_MAPEL_CONFIG.label.tertulis),
+          nadzam: String(l.nadzam || DEFAULT_MAPEL_CONFIG.label.nadzam),
+          buku_catatan: String(l.buku_catatan || DEFAULT_MAPEL_CONFIG.label.buku_catatan)
+        }
+      };
+    }
+
+    function parseSantriTxt(filename, content, mapelNama = '', mapelConfig = DEFAULT_MAPEL_CONFIG) {
+      const rawContent = (content && typeof content === 'object' && 'value' in content) ? content.value : content;
+      const text = String(rawContent || '').trim();
+      if (!text) return null;
+
+      const nama = filename.replace(/\.txt$/i, '').trim();
+      const lines = text.split(/\r?\n/);
+
+      const soal_tertulis = [];
+      const nadzam = [];
+      const nadzamRangeQueue = [];
+      let buku_catatan = null;
+      let catatan_umum = '';
+      let apresiasi_pegon = '';
+      let activeBlock = null;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          activeBlock = null;
+          continue;
+        }
+
+        if (/^(?:REKAP|RINCIAN|GABUNGAN|RINGKASAN|TOTAL)\b/i.test(line)) {
+          activeBlock = null;
+        }
+
+        const mCatHead = line.match(/^CATATAN\s*:\s*(.*)$/i);
+        if (mCatHead) {
+          activeBlock = 'catatan';
+          if (mCatHead[1].trim()) catatan_umum = (catatan_umum ? catatan_umum + ' ' : '') + mCatHead[1].trim();
+          continue;
+        }
+        const mPegonHead = line.match(/^APRESIASI\s+PEGON\s*:\s*(.*)$/i);
+        if (mPegonHead) {
+          activeBlock = 'pegon';
+          if (mPegonHead[1].trim()) apresiasi_pegon = (apresiasi_pegon ? apresiasi_pegon + ' ' : '') + mPegonHead[1].trim();
+          continue;
+        }
+        if (activeBlock === 'catatan') {
+          catatan_umum = (catatan_umum ? catatan_umum + ' ' : '') + line;
+          continue;
+        }
+        if (activeBlock === 'pegon') {
+          apresiasi_pegon = (apresiasi_pegon ? apresiasi_pegon + ' ' : '') + line;
+          continue;
+        }
+
+        // 1. Soal Tertulis: "Nomor X: ..."
+        const mNomor = line.match(/^Nomor\s+(\d+)\s*:\s*(.+)$/i);
+        if (mNomor) {
+          const nomor = parseInt(mNomor[1], 10);
+          const rest = mNomor[2].trim();
+
+          let status = null;
+          let statusLabel = '';
+          let skor = 0;
+          let catatan = '';
+
+          const mArrow = rest.match(/^(.+?)\s*->\s*([\d.,]+)(?:\s*\((.+)\))?\s*$/);
+          if (mArrow) {
+            const rawStatus = mArrow[1].trim().toUpperCase();
+            if (rawStatus === 'BETUL' || rawStatus === 'BENAR') {
+              status = 'betul'; statusLabel = 'BETUL';
+            } else if (rawStatus === 'SALAH') {
+              status = 'salah'; statusLabel = 'SALAH';
+            } else if (rawStatus === 'PENYESUAIAN') {
+              status = 'penyesuaian'; statusLabel = 'PENYESUAIAN';
+            } else {
+              status = 'pending';
+              statusLabel = /MENUNGGU\s+VERIFIKASI/i.test(rawStatus) ? 'VERIFIKASI' : rawStatus;
+            }
+            skor = parseNum(mArrow[2]);
+            catatan = (mArrow[3] || '').trim();
+          } else {
+            const mDirect = rest.match(/^([\d.,]+)(?:\s*\((.+)\))?/);
+            if (mDirect) {
+              skor = parseNum(mDirect[1]);
+              catatan = (mDirect[2] || '').trim();
+            }
+          }
+
+          const bobotMatches = [...catatan.matchAll(/bobot\s+([\d.,]+)/gi)];
+          const bobot = bobotMatches.length > 0 ? parseNum(bobotMatches[bobotMatches.length - 1][1]) : skor;
+
+          if (!status) {
+            if (/penyesuaian|parsial/i.test(catatan)) status = 'penyesuaian';
+            else if (/salah/i.test(catatan) || skor === 0) status = 'salah';
+            else if (bobot > 0 && skor < bobot) status = 'penyesuaian';
+            else status = 'betul';
+          }
+
+          soal_tertulis.push({ nomor, status, statusLabel, bobot, skor, catatan });
+          continue;
+        }
+
+        // 2. Nadzam rentang belum dibacakan / belum diinput
+        const mNadzamRange = line.match(/^-?\s*(?:Bait|Nazom|Nadzam)\s+(\d+)\s*-\s*(\d+)\s*:\s*(.+)$/i);
+        if (mNadzamRange) {
+          const start = parseInt(mNadzamRange[1], 10);
+          const end = parseInt(mNadzamRange[2], 10);
+          const rawNote = mNadzamRange[3].replace(/^\[|\]$/g, '').trim();
+          const isPlaceholderAll = (start === 1 && end >= 15 && /belum\s+diinput/i.test(rawNote));
+          if (!isPlaceholderAll) {
+            for (let b = start; b <= end; b++) {
+              nadzamRangeQueue.push({ bait: b, skor: 0, maks: 100, status: 'kosong', statusLabel: 'KOSONG', catatan: rawNote });
+            }
+          }
+          continue;
+        }
+
+        // 3. Nadzam per bait
+        const mNadzam = line.match(/^(?:Bait|Nazom|Nadzam)\s+(\d+)\s*:\s*(.+)$/i);
+        if (mNadzam) {
+          const bait = parseInt(mNadzam[1], 10);
+          const rest = mNadzam[2].trim();
+
+          let skor = 0, catatan = '', maks = 100, rawStatus = '';
+          const mArrow = rest.match(/^(.+?)\s*->\s*([\d.,]+)(?:\s*\((.+)\))?\s*$/);
+          if (mArrow) {
+            rawStatus = mArrow[1].trim().toUpperCase();
+            skor = parseNum(mArrow[2]);
+            catatan = (mArrow[3] || '').trim();
+          } else {
+            const mDirect = rest.match(/^([\d.,]+)(?:\s*\((.+)\))?/);
+            if (mDirect) {
+              skor = parseNum(mDirect[1]);
+              catatan = (mDirect[2] || '').trim();
+            } else {
+              catatan = rest.replace(/^\[|\]$/g, '').trim();
+            }
+          }
+
+          const mMaks = catatan.match(/maks(?:imal)?\s+([\d.,]+)/i);
+          if (mMaks) {
+            maks = parseNum(mMaks[1]) || 100;
+            if (/^dari\s+maks/i.test(catatan)) catatan = '';
+          }
+
+          let status = skor > 0 ? 'betul' : 'kosong';
+          let statusLabel = skor > 0 ? 'TERISI' : 'KOSONG';
+          if (rawStatus === 'PENYESUAIAN') { status = 'penyesuaian'; statusLabel = 'PENYESUAIAN'; }
+          else if (/BELUM\s+JELAS|BELUM\s+DIINPUT|VERIFIKASI/i.test(rawStatus)) { status = 'pending'; statusLabel = rawStatus; }
+
+          nadzam.push({ bait, skor, maks, status, statusLabel, catatan });
+          continue;
+        }
+
+        // 4. Buku Catatan: "- Buku Catatan (15%): 85" atau "Nilai Catatan: 85"
+        const mBuku = line.match(/(?:Buku\s+Catatan|Nilai\s+Catatan)\s*(?:\(\d+%\))?\s*:\s*(.+)$/i);
+        if (mBuku) {
+          const val = mBuku[1].trim();
+          if (!/belum/i.test(val)) {
+            const mNum = val.match(/^([\d.,]+)/);
+            if (mNum) buku_catatan = parseNum(mNum[1]);
+          }
+        }
+      }
+
+      if (nadzam.length > 0 && nadzamRangeQueue.length > 0) {
+        const existingBaits = new Set(nadzam.map(b => b.bait));
+        for (const item of nadzamRangeQueue) {
+          if (!existingBaits.has(item.bait)) nadzam.push(item);
+        }
+        nadzam.sort((a, b) => a.bait - b.bait);
+      }
+
+      if (soal_tertulis.length === 0 && nadzam.length === 0 && buku_catatan === null) return null;
+
+      return {
+        nama,
+        mata_pelajaran: mapelNama,
+        bobot_penilaian: { ...mapelConfig.bobot },
+        buku_catatan,
+        catatan_umum,
+        apresiasi_pegon,
+        soal_tertulis,
+        nadzam
+      };
+    }
+
+    function computeMetrics(data, mapelConfig = DEFAULT_MAPEL_CONFIG) {
+      const soal = Array.isArray(data.soal_tertulis) ? data.soal_tertulis : [];
+      const nadzam = Array.isArray(data.nadzam) ? data.nadzam : [];
+      const bobot = data.bobot_penilaian || mapelConfig.bobot;
+
+      let betulCount = 0, betulSum = 0;
+      let salahCount = 0, salahSum = 0;
+      let penyesuaianCount = 0, penyesuaianSum = 0;
+      let pendingCount = 0, pendingSum = 0;
+      let tertulisSkor = 0, tertulisMaks = 0;
+
+      for (const item of soal) {
+        const s = Number(item.skor) || 0;
+        const m = Number(item.bobot) || 0;
+        tertulisSkor += s;
+        tertulisMaks += m;
+        if (item.status === 'betul') { betulCount++; betulSum += s; }
+        else if (item.status === 'salah') { salahCount++; salahSum += s; }
+        else if (item.status === 'pending') { pendingCount++; pendingSum += s; }
+        else { penyesuaianCount++; penyesuaianSum += s; }
+      }
+
+      const hasTertulis = soal.length > 0 && tertulisMaks > 0;
+      const tertulisPersen = hasTertulis ? (tertulisSkor / tertulisMaks) * 100 : 0;
+
+      const hasNadzam = nadzam.length > 0;
+      let nadzamSkor = 0, nadzamMaks = 0, nadzamTerisi = 0;
+      for (const b of nadzam) {
+        const s = Number(b.skor) || 0;
+        const m = Number(b.maks ?? 100) || 100;
+        nadzamSkor += s;
+        nadzamMaks += m;
+        if (s > 0) nadzamTerisi++;
+      }
+      const nadzamPersen = nadzamMaks > 0 ? (nadzamSkor / nadzamMaks) * 100 : 0;
+
+      const hasBuku = data.buku_catatan !== null && data.buku_catatan !== undefined && data.buku_catatan !== '';
+
+      const bobotTertulisVal = (bobot.tertulis > 0 && hasTertulis) ? tertulisPersen * (bobot.tertulis / 100) : 0;
+      const bobotNadzamVal = (bobot.nadzam > 0 && hasNadzam) ? nadzamPersen * (bobot.nadzam / 100) : 0;
+      const bukuVal = (bobot.buku_catatan > 0 && hasBuku) ? Number(data.buku_catatan) * (bobot.buku_catatan / 100) : 0;
+      const totalAkhir = bobotTertulisVal + bobotNadzamVal + bukuVal;
+
+      const bobotTerhitung =
+        (bobot.tertulis > 0 && hasTertulis ? bobot.tertulis : 0) +
+        (bobot.nadzam > 0 && hasNadzam ? bobot.nadzam : 0) +
+        (bobot.buku_catatan > 0 && hasBuku ? bobot.buku_catatan : 0);
+
+      const bobotTotalAktif = (bobot.tertulis || 0) + (bobot.nadzam || 0) + (bobot.buku_catatan || 0);
+
+      return {
+        bobot, bobotTerhitung, bobotTotalAktif,
+        hasTertulis, betulCount, betulSum, salahCount, salahSum,
+        penyesuaianCount, penyesuaianSum, pendingCount, pendingSum,
+        tertulisSkor, tertulisMaks, tertulisPersen,
+        hasNadzam, nadzamSkor, nadzamMaks, nadzamTerisi, nadzamTotal: nadzam.length, nadzamPersen,
+        bobotTertulisVal, bobotNadzamVal, hasBuku, bukuVal, totalAkhir
+      };
+    }
+
+    function getCurrentMapel() {
+      if (state.selectedMapelIndex === null) return null;
+      return state.mapelList[state.selectedMapelIndex] || null;
+    }
+
+    function goToMapelList() {
+      state.selectedMapelIndex = null;
+      state.selectedSantriIndex = null;
+      state.query = '';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMapel(index) {
+      state.selectedMapelIndex = index;
+      state.selectedSantriIndex = null;
+      state.query = '';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToSantriList() {
+      state.selectedSantriIndex = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSantri(index) {
+      state.selectedSantriIndex = index;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function lockApp() {
+      state.mapelList = [];
+      state.selectedMapelIndex = null;
+      state.selectedSantriIndex = null;
+      state.query = '';
+      state.isLocked = true;
+      state.unlockedFromEncrypted = false;
+      render();
+    }
+
+    function renderBreadcrumb() {
+      const bc = document.getElementById('breadcrumb');
+      const btnBack = document.getElementById('btnBack');
+      const mapel = getCurrentMapel();
+
+      if (!mapel) {
+        bc.innerHTML = `<li class="current">Daftar Mapel</li>`;
+        btnBack.style.display = 'none';
+      } else if (state.selectedSantriIndex === null) {
+        const parts = state.mapelList.length > 1
+          ? `<li><a id="bcMapelHome">Daftar Mapel</a></li><li class="sep">&rsaquo;</li><li class="current">${escapeHtml(mapel.nama)}</li>`
+          : `<li class="current">${escapeHtml(mapel.nama)}</li>`;
+        bc.innerHTML = parts;
+        const link = document.getElementById('bcMapelHome');
+        if (link) link.addEventListener('click', goToMapelList);
+        btnBack.style.display = state.mapelList.length > 1 ? 'inline-block' : 'none';
+        btnBack.onclick = goToMapelList;
+      } else {
+        const santriNama = mapel.santri[state.selectedSantriIndex]?.nama || 'Detail Santri';
+        const prefix = state.mapelList.length > 1
+          ? `<li><a id="bcMapelHome">Daftar Mapel</a></li><li class="sep">&rsaquo;</li>`
+          : '';
+        bc.innerHTML = `
+          ${prefix}
+          <li><a id="bcSantriHome">${escapeHtml(mapel.nama)}</a></li>
+          <li class="sep">&rsaquo;</li>
+          <li class="current">${escapeHtml(santriNama)}</li>
+        `;
+        const mapelLink = document.getElementById('bcMapelHome');
+        if (mapelLink) mapelLink.addEventListener('click', goToMapelList);
+        document.getElementById('bcSantriHome').addEventListener('click', goToSantriList);
+        btnBack.style.display = 'inline-block';
+        btnBack.onclick = goToSantriList;
+      }
+    }
+
+    function renderMapelListView() {
+      const container = document.getElementById('appContainer');
+      document.title = 'Daftar Mapel — Rekap Nilai Ujian 2026/2027';
+
+      let listHtml = '';
+      if (state.mapelList.length === 0) {
+        listHtml = `
+          <div class="empty-state">
+            Belum ada data mata pelajaran yang dimuat.<br>
+            Jalankan <strong>Enkripsi Data.bat</strong> atau klik <strong>Muat Folder TXT</strong> untuk membuka sementara.
+          </div>
+        `;
+      } else {
+        listHtml = `<ul class="card-list">` + state.mapelList.map((m, idx) => {
+          const b = m.config.bobot;
+          const l = m.config.label;
+          const pills = [];
+          if (b.tertulis > 0) pills.push(`<span class="meta-pill">${escapeHtml(l.tertulis)}: ${b.tertulis}%</span>`);
+          if (b.nadzam > 0) pills.push(`<span class="meta-pill">${escapeHtml(l.nadzam)}: ${b.nadzam}%</span>`);
+          if (b.buku_catatan > 0) pills.push(`<span class="meta-pill">${escapeHtml(l.buku_catatan)}: ${b.buku_catatan}%</span>`);
+          return `
+            <li class="mapel-card" data-mapel-index="${idx}">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">${escapeHtml(m.nama)}</div>
+                  <div class="card-meta">${m.santri.length} santri${m.config.keterangan ? ` &bull; ${escapeHtml(m.config.keterangan)}` : ''}</div>
+                </div>
+                <span class="chevron">&rsaquo;</span>
+              </div>
+              <div class="mapel-badges">${pills.join('')}</div>
+            </li>
+          `;
+        }).join('') + `</ul>`;
+      }
+
+      container.innerHTML = `
+        <header>
+          <div>
+            <h1>Rekap Nilai Ujian 2026/2027</h1>
+            <p>${state.mapelList.length} mata pelajaran tersedia &bull; Pilih mapel untuk melihat daftar nilai santri</p>
+          </div>
+          ${state.unlockedFromEncrypted ? `<button type="button" class="btn-header" id="btnLock">Kunci</button>` : ''}
+        </header>
+        ${listHtml}
+      `;
+
+      const btnLock = document.getElementById('btnLock');
+      if (btnLock) btnLock.addEventListener('click', lockApp);
+
+      container.querySelectorAll('.mapel-card').forEach(el => {
+        el.addEventListener('click', () => openMapel(Number(el.dataset.mapelIndex)));
+      });
+    }
+
+    function renderSantriListView() {
+      const container = document.getElementById('appContainer');
+      const mapel = getCurrentMapel();
+      if (!mapel) { goToMapelList(); return; }
+
+      const cfg = mapel.config;
+      document.title = `${mapel.nama} — Rekap Nilai`;
+
+      const q = state.query.trim().toLowerCase();
+      const filtered = mapel.santri
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => (item.nama || '').toLowerCase().includes(q));
+
+      let listContent = '';
+      if (filtered.length === 0) {
+        listContent = `<div class="empty-state">Tidak ada santri dengan nama "${escapeHtml(state.query)}".</div>`;
+      } else {
+        listContent = `<ul class="card-list">` + filtered.map(({ item, idx }) => {
+          const m = computeMetrics(item, cfg);
+          const pills = [];
+          if (cfg.bobot.tertulis > 0) {
+            pills.push(`
+              <div class="score-pill">
+                <span class="score-label">${escapeHtml(cfg.label.tertulis)}</span>
+                <span class="score-val${m.hasTertulis ? '' : ' is-empty'}">${m.hasTertulis ? fmt(m.tertulisPersen) : 'Belum'}</span>
+              </div>
+            `);
+          }
+          if (cfg.bobot.nadzam > 0) {
+            pills.push(`
+              <div class="score-pill">
+                <span class="score-label">${escapeHtml(cfg.label.nadzam)}</span>
+                <span class="score-val${m.hasNadzam ? '' : ' is-empty'}">${m.hasNadzam ? fmt(m.nadzamPersen) : 'Belum'}</span>
+              </div>
+            `);
+          }
+          if (cfg.bobot.buku_catatan > 0) {
+            pills.push(`
+              <div class="score-pill">
+                <span class="score-label">${escapeHtml(cfg.label.buku_catatan)}</span>
+                <span class="score-val${m.hasBuku ? '' : ' is-empty'}">${m.hasBuku ? fmt(item.buku_catatan) : 'Belum'}</span>
+              </div>
+            `);
+          }
+          pills.push(`
+            <div class="score-pill is-final">
+              <span class="score-label">Nilai Akhir</span>
+              <span class="score-val">${fmt(m.totalAkhir)}</span>
+            </div>
+          `);
+
+          return `
+            <li class="santri-card" data-index="${idx}">
+              <div class="card-head">
+                <span class="card-title">${escapeHtml(item.nama)}</span>
+                <span class="chevron">&rsaquo;</span>
+              </div>
+              <div class="santri-scores-grid" style="grid-template-columns: repeat(${pills.length}, minmax(0, 1fr));">
+                ${pills.join('')}
+              </div>
+            </li>
+          `;
+        }).join('') + `</ul>`;
+      }
+
+      container.innerHTML = `
+        <header>
+          <div>
+            <h1>Rekap Nilai ${escapeHtml(mapel.nama)}</h1>
+            <p>${mapel.santri.length} santri${cfg.keterangan ? ` &bull; ${escapeHtml(cfg.keterangan)}` : ''} &bull; Klik nama santri untuk rincian</p>
+          </div>
+          ${state.unlockedFromEncrypted ? `<button type="button" class="btn-header" id="btnLock">Kunci</button>` : ''}
+        </header>
+        <div class="toolbar">
+          <input type="text" id="searchInput" class="search-input" placeholder="Cari nama santri..." value="${escapeHtml(state.query)}">
+          ${!state.unlockedFromEncrypted ? `<button type="button" class="btn btn-outline" id="btnPickFolder">Muat Folder TXT</button>` : ''}
+        </div>
+        ${listContent}
+      `;
+
+      const searchEl = document.getElementById('searchInput');
+      searchEl.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        renderSantriListView();
+        const newSearch = document.getElementById('searchInput');
+        newSearch.focus();
+        newSearch.setSelectionRange(newSearch.value.length, newSearch.value.length);
+      });
+
+      const btnPick = document.getElementById('btnPickFolder');
+      if (btnPick) btnPick.addEventListener('click', () => document.getElementById('folderInput').click());
+
+      const btnLock = document.getElementById('btnLock');
+      if (btnLock) btnLock.addEventListener('click', lockApp);
+
+      container.querySelectorAll('.santri-card').forEach(el => {
+        el.addEventListener('click', () => openSantri(Number(el.dataset.index)));
+      });
+    }
+
+    function renderDetailView() {
+      const container = document.getElementById('appContainer');
+      const mapel = getCurrentMapel();
+      const data = mapel?.santri[state.selectedSantriIndex];
+      if (!mapel || !data) { goToSantriList(); return; }
+
+      const cfg = mapel.config;
+      const m = computeMetrics(data, cfg);
+      const soal = data.soal_tertulis || [];
+      const nadzam = data.nadzam || [];
+
+      const soalHtml = soal.map(item => {
+        let badgeClass = 'sesuai';
+        let label = item.statusLabel || 'PENYESUAIAN';
+        if (item.status === 'betul') { badgeClass = 'betul'; label = 'BETUL'; }
+        else if (item.status === 'salah') { badgeClass = 'salah'; label = 'SALAH'; }
+        else if (item.status === 'pending') { badgeClass = 'pending'; label = item.statusLabel || 'PENDING'; }
+
+        return `
+          <li>
+            <div class="item-desc">
+              <strong>Nomor ${escapeHtml(item.nomor)}</strong>
+              ${item.catatan ? `<span class="item-note">${escapeHtml(item.catatan)}</span>` : ''}
+            </div>
+            <span class="badge ${badgeClass}">${escapeHtml(label)} &bull; ${fmtCompact(item.skor)}</span>
+          </li>
+        `;
+      }).join('');
+
+      const extraNotesHtml = (data.catatan_umum || data.apresiasi_pegon) ? `
+        ${data.catatan_umum ? `<div class="note-box"><strong>Catatan:</strong> ${escapeHtml(data.catatan_umum)}</div>` : ''}
+        ${data.apresiasi_pegon ? `<div class="note-box"><strong>Apresiasi Pegon:</strong> ${escapeHtml(data.apresiasi_pegon)}</div>` : ''}
+      ` : '';
+
+      const nadzamSectionHtml = (cfg.bobot.nadzam > 0 && m.hasNadzam) ? `
+        <section>
+          <h2>Bagian 2 &mdash; ${escapeHtml(cfg.label.nadzam)} (${m.nadzamTerisi} dari ${m.nadzamTotal} Bait)</h2>
+          <ul class="item-list">
+            ${nadzam.map(b => {
+              const terisi = (Number(b.skor) || 0) > 0;
+              let badgeClass = terisi ? 'betul' : 'salah';
+              let label = b.statusLabel || (terisi ? 'TERISI' : 'KOSONG');
+              if (b.status === 'penyesuaian') badgeClass = 'sesuai';
+              else if (b.status === 'pending') badgeClass = 'pending';
+              return `
+                <li>
+                  <div class="item-desc">
+                    <strong>Bait ${escapeHtml(b.bait)}</strong>
+                    ${b.catatan ? `<span class="item-note">${escapeHtml(b.catatan)}</span>` : ''}
+                  </div>
+                  <span class="badge ${badgeClass}">${escapeHtml(label)} &bull; ${fmtCompact(b.skor)}</span>
+                </li>
+              `;
+            }).join('')}
+          </ul>
+          <div class="section-footer">
+            <strong>Ringkasan ${escapeHtml(cfg.label.nadzam)} (Skala 100%):</strong>
+            ${m.nadzamTerisi} dari ${m.nadzamTotal} bait terisi &mdash;
+            <strong>Total: ${fmtCompact(m.nadzamSkor)} / ${fmtCompact(m.nadzamMaks)} (${fmt(m.nadzamPersen)})</strong>
+          </div>
+        </section>
+      ` : '';
+
+      const summaryBoxes = [];
+      if (cfg.bobot.tertulis > 0) {
+        summaryBoxes.push(`
+          <div class="stat-box">
+            <div class="stat-label">${escapeHtml(cfg.label.tertulis)} (Skala 100%)</div>
+            <div class="stat-value">${m.hasTertulis ? fmt(m.tertulisPersen) : '—'}</div>
+            <div class="stat-sub">${m.hasTertulis ? `Total poin: ${fmtCompact(m.tertulisSkor)} / ${fmtCompact(m.tertulisMaks)}` : 'Belum diinput'}</div>
+          </div>
+        `);
+      }
+      if (cfg.bobot.nadzam > 0) {
+        summaryBoxes.push(`
+          <div class="stat-box">
+            <div class="stat-label">${escapeHtml(cfg.label.nadzam)} (Skala 100%)</div>
+            <div class="stat-value">${m.hasNadzam ? fmt(m.nadzamPersen) : '—'}</div>
+            <div class="stat-sub">${m.hasNadzam ? `Total poin: ${fmtCompact(m.nadzamSkor)} / ${fmtCompact(m.nadzamMaks)} (${m.nadzamTerisi}/${m.nadzamTotal} bait)` : 'Belum diinput'}</div>
+          </div>
+        `);
+      }
+      if (cfg.bobot.buku_catatan > 0) {
+        summaryBoxes.push(`
+          <div class="stat-box">
+            <div class="stat-label">${escapeHtml(cfg.label.buku_catatan)} (Skala 100%)</div>
+            <div class="stat-value">${m.hasBuku ? fmt(data.buku_catatan) : '—'}</div>
+            <div class="stat-sub">${m.hasBuku ? 'Sudah diinput' : 'Belum diinput'}</div>
+          </div>
+        `);
+      }
+
+      const weightRows = [];
+      const activeParts = [];
+      if (cfg.bobot.tertulis > 0) {
+        activeParts.push(`${cfg.bobot.tertulis}%`);
+        weightRows.push(`
+          <div class="weight-row">
+            <span>${escapeHtml(cfg.label.tertulis)} (Bobot ${cfg.bobot.tertulis}%${m.hasTertulis ? ` dari ${fmt(m.tertulisPersen)}` : ''})</span>
+            <span>${m.hasTertulis ? `<strong>${fmt(m.bobotTertulisVal)}</strong>` : 'Belum diinput'}</span>
+          </div>
+        `);
+      }
+      if (cfg.bobot.nadzam > 0) {
+        activeParts.push(`${cfg.bobot.nadzam}%`);
+        weightRows.push(`
+          <div class="weight-row">
+            <span>${escapeHtml(cfg.label.nadzam)} (Bobot ${cfg.bobot.nadzam}%${m.hasNadzam ? ` dari ${fmt(m.nadzamPersen)}` : ''})</span>
+            <span>${m.hasNadzam ? `<strong>${fmt(m.bobotNadzamVal)}</strong>` : 'Belum diinput'}</span>
+          </div>
+        `);
+      }
+      if (cfg.bobot.buku_catatan > 0) {
+        activeParts.push(`${cfg.bobot.buku_catatan}%`);
+        weightRows.push(`
+          <div class="weight-row">
+            <span>${escapeHtml(cfg.label.buku_catatan)} (Bobot ${cfg.bobot.buku_catatan}%${m.hasBuku ? ` dari ${fmt(data.buku_catatan)}` : ''})</span>
+            <span>${m.hasBuku ? `<strong>${fmt(m.bukuVal)}</strong>` : 'Belum diinput'}</span>
+          </div>
+        `);
+      }
+
+      const subtotalLabel = m.bobotTerhitung === m.bobotTotalAktif && m.bobotTotalAktif > 0
+        ? `Total Nilai Akhir (${m.bobotTotalAktif}% Bobot)`
+        : `Subtotal Sementara (${m.bobotTerhitung}% dari ${m.bobotTotalAktif}% Bobot)`;
+
+      document.title = `Rekap ${mapel.nama} - ${data.nama}`;
+
+      container.innerHTML = `
+        <header>
+          <div>
+            <h1>${escapeHtml(data.nama)}</h1>
+            <p>${escapeHtml(mapel.nama)}${cfg.keterangan ? ` &bull; ${escapeHtml(cfg.keterangan)}` : ''}</p>
+          </div>
+          <button type="button" class="btn-header" onclick="window.print()">Cetak / PDF</button>
+        </header>
+
+        <div class="summary-grid">${summaryBoxes.join('')}</div>
+
+        ${m.hasTertulis ? `
+          <section>
+            <h2>Bagian 1 &mdash; ${escapeHtml(cfg.label.tertulis)} (Nomor 1&ndash;${soal.length})</h2>
+            <ul class="item-list">${soalHtml}</ul>
+            <div class="section-footer">
+              <strong>Ringkasan ${escapeHtml(cfg.label.tertulis)} (Skala 100%):</strong>
+              ${m.betulCount} Betul (${fmt(m.betulSum)}) &bull;
+              ${m.salahCount} Salah (${fmtCompact(m.salahSum)}) &bull;
+              ${m.penyesuaianCount} Penyesuaian (${fmt(m.penyesuaianSum)})${m.pendingCount > 0 ? ` &bull; ${m.pendingCount} Pending (${fmtCompact(m.pendingSum)})` : ''} &mdash;
+              <strong>Total: ${fmtCompact(m.tertulisSkor)} / ${fmtCompact(m.tertulisMaks)} (${fmt(m.tertulisPersen)})</strong>
+            </div>
+            ${extraNotesHtml}
+          </section>
+        ` : (extraNotesHtml ? `<section>${extraNotesHtml}</section>` : '')}
+
+        ${nadzamSectionHtml}
+
+        <div class="weight-rekap">
+          <h2>Rekap Bobot Penilaian (${activeParts.join(' &bull; ')})</h2>
+          <div class="weight-box">
+            ${weightRows.join('')}
+            <div class="weight-row">
+              <span>${subtotalLabel}</span>
+              <span>${fmt(m.totalAkhir)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decryptBundle(bundle, passphrase) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: b64ToBytes(bundle.salt), iterations: bundle.iterations || 200000, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64ToBytes(bundle.iv) },
+        key,
+        b64ToBytes(bundle.data)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    function renderLockScreen(errorMsg = '') {
+      const container = document.getElementById('appContainer');
+      const bc = document.getElementById('breadcrumb');
+      const btnBack = document.getElementById('btnBack');
+      bc.innerHTML = `<li class="current">Akses Terenkripsi</li>`;
+      btnBack.style.display = 'none';
+      document.title = 'Terkunci — Rekap Nilai Ujian 2026/2027';
+
+      container.innerHTML = `
+        <header>
+          <div>
+            <h1>Rekap Nilai Ujian 2026/2027</h1>
+            <p>Data dilindungi enkripsi AES-256-GCM</p>
+          </div>
+        </header>
+        <div class="lock-screen">
+          <div class="lock-icon" aria-hidden="true">&#128274;</div>
+          <p style="font-size:0.94rem;color:var(--muted);max-width:360px;">
+            Masukkan passphrase untuk membuka dan mendekripsi rekap nilai semua mata pelajaran di browser Anda.
+          </p>
+          <form class="lock-form" id="lockForm">
+            <input type="password" id="passInput" class="lock-input" placeholder="Masukkan passphrase..." autocomplete="current-password" required>
+            <button type="submit" class="btn" id="btnUnlock">Buka Rekap</button>
+            <div class="lock-error${errorMsg ? ' show' : ''}" id="lockError">${escapeHtml(errorMsg)}</div>
+          </form>
+        </div>
+      `;
+
+      const form = document.getElementById('lockForm');
+      const input = document.getElementById('passInput');
+      const btn = document.getElementById('btnUnlock');
+      const errEl = document.getElementById('lockError');
+      input.focus();
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pass = input.value;
+        if (!pass) return;
+        btn.disabled = true;
+        btn.textContent = 'Membuka...';
+        errEl.classList.remove('show');
+        try {
+          const decrypted = await decryptBundle(window.SANTRI_ENCRYPTED_DATA, pass);
+          loadDecryptedPayload(decrypted);
+          state.isLocked = false;
+          state.unlockedFromEncrypted = true;
+          render();
+        } catch {
+          btn.disabled = false;
+          btn.textContent = 'Buka Rekap';
+          errEl.textContent = 'Passphrase salah atau data tidak valid.';
+          errEl.classList.add('show');
+          input.select();
+        }
+      });
+    }
+
+    function loadDecryptedPayload(payload) {
+      let rawMapel = [];
+      if (Array.isArray(payload)) {
+        // Kompatibilitas mundur v1 (1 mapel)
+        rawMapel = [{ id: 'aqidatul-awam', nama: 'Aqidatul Awam', config: DEFAULT_MAPEL_CONFIG, santri: payload }];
+      } else if (payload && Array.isArray(payload.mapel)) {
+        rawMapel = payload.mapel;
+      }
+
+      state.mapelList = rawMapel.map(m => {
+        const cfg = normalizeConfig(m.config);
+        const parsedSantri = (m.santri || [])
+          .filter(entry => entry && entry.file && !IGNORED_FILES.has(entry.file.toLowerCase()))
+          .map(entry => parseSantriTxt(entry.file, entry.content, m.nama, cfg))
+          .filter(Boolean)
+          .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+        return {
+          id: m.id || m.nama.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          nama: m.nama,
+          config: cfg,
+          santri: parsedSantri
+        };
+      }).sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+
+      state.selectedMapelIndex = state.mapelList.length === 1 ? 0 : null;
+      state.selectedSantriIndex = null;
+      state.query = '';
+    }
+
+    function render() {
+      if (state.isLocked) { renderLockScreen(); return; }
+      renderBreadcrumb();
+      if (state.selectedMapelIndex === null) renderMapelListView();
+      else if (state.selectedSantriIndex === null) renderSantriListView();
+      else renderDetailView();
+    }
+
+    async function loadTxtFilesAsTempMapel(fileList) {
+      const txtFiles = Array.from(fileList).filter(f =>
+        f.name.toLowerCase().endsWith('.txt') && !IGNORED_FILES.has(f.name.toLowerCase())
+      );
+      if (txtFiles.length === 0) { alert('Tidak ada file .txt santri yang ditemukan.'); return; }
+      const rawList = [];
+      for (const file of txtFiles) rawList.push({ file: file.name, content: await file.text() });
+      const folderName = txtFiles[0].webkitRelativePath ? txtFiles[0].webkitRelativePath.split('/')[0] : 'Folder Sementara';
+      loadDecryptedPayload({ mapel: [{ id: 'temp', nama: folderName, config: DEFAULT_MAPEL_CONFIG, santri: rawList }] });
+      state.isLocked = false;
+      state.unlockedFromEncrypted = false;
+      render();
+    }
+
+    document.getElementById('folderInput').addEventListener('change', (e) => {
+      if (e.target.files.length) loadTxtFilesAsTempMapel(e.target.files);
+      e.target.value = '';
+    });
+
+    window.addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('drag-over'); });
+    window.addEventListener('dragleave', (e) => { if (e.relatedTarget === null) document.body.classList.remove('drag-over'); });
+    window.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      document.body.classList.remove('drag-over');
+      if (e.dataTransfer.files.length) await loadTxtFilesAsTempMapel(e.dataTransfer.files);
+    });
+
+    (function init() {
+      if (Array.isArray(window.SANTRI_TXT_DATA) && window.SANTRI_TXT_DATA.length > 0) {
+        loadDecryptedPayload({ mapel: [{ id: 'aqidatul-awam', nama: 'Aqidatul Awam', config: DEFAULT_MAPEL_CONFIG, santri: window.SANTRI_TXT_DATA }] });
+        render();
+        return;
+      }
+      if (window.SANTRI_ENCRYPTED_DATA && window.SANTRI_ENCRYPTED_DATA.data) {
+        state.isLocked = true;
+        render();
+        return;
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
